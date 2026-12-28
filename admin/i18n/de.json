@@ -1,0 +1,10 @@
+{
+    "intro": "Trage die Adresse jeder Figur mit Display-Augen in deinem Heimnetz ein. Das Gerät zeigt sie in seiner App unter Einstellungen an (z. B. 192.168.1.57 oder display-augen.local).",
+    "Devices": "Geräte",
+    "Name": "Bezeichnung",
+    "Address": "Adresse",
+    "addressTooltip": "IP-Adresse oder Hostname des Geräts, optional mit Port",
+    "invalidAddress": "Nur Buchstaben, Ziffern, Punkte, Bindestriche und optional :Port erlaubt",
+    "Polling interval": "Abfrageintervall (s)",
+    "intervalHelp": "5 bis 3600 Sekunden. Befehle wirken sofort, unabhängig von diesem Intervall."
+}

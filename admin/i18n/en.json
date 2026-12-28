@@ -1,0 +1,10 @@
+{
+    "intro": "Enter the address of every figure with Display-Augen eyes in your home network. The device shows it in its app under Settings (e.g. 192.168.1.57 or display-augen.local).",
+    "Devices": "Devices",
+    "Name": "Name",
+    "Address": "Address",
+    "addressTooltip": "IP address or host name of the device, optionally with port",
+    "invalidAddress": "Only letters, digits, dots, hyphens and an optional :port are allowed",
+    "Polling interval": "Polling interval (s)",
+    "intervalHelp": "5 to 3600 seconds. Commands take effect immediately, independent of this interval."
+}

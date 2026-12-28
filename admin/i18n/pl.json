@@ -1,0 +1,10 @@
+{
+    "intro": "Wpisz adres każdej figurki z oczami Display-Augen w sieci domowej. Urządzenie pokazuje go w swojej aplikacji w Ustawieniach (np. 192.168.1.57 lub display-augen.local).",
+    "Devices": "Urządzenia",
+    "Name": "Nazwa",
+    "Address": "Adres",
+    "addressTooltip": "Adres IP lub nazwa hosta urządzenia, opcjonalnie z portem",
+    "invalidAddress": "Dozwolone są tylko litery, cyfry, kropki, myślniki i opcjonalny :port",
+    "Polling interval": "Interwał odpytywania (s)",
+    "intervalHelp": "Od 5 do 3600 sekund. Polecenia działają natychmiast, niezależnie od tego interwału."
+}

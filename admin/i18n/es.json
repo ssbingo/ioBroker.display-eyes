@@ -1,0 +1,10 @@
+{
+    "intro": "Introduce la dirección de cada figura con ojos Display-Augen en tu red doméstica. El dispositivo la muestra en su app en Ajustes (p. ej. 192.168.1.57 o display-augen.local).",
+    "Devices": "Dispositivos",
+    "Name": "Nombre",
+    "Address": "Dirección",
+    "addressTooltip": "Dirección IP o nombre de host del dispositivo, opcionalmente con puerto",
+    "invalidAddress": "Solo se permiten letras, dígitos, puntos, guiones y un :puerto opcional",
+    "Polling interval": "Intervalo de consulta (s)",
+    "intervalHelp": "De 5 a 3600 segundos. Los comandos se aplican de inmediato, independientemente de este intervalo."
+}

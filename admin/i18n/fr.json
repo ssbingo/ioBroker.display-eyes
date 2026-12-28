@@ -1,0 +1,10 @@
+{
+    "intro": "Saisissez l'adresse de chaque figurine équipée des yeux Display-Augen sur votre réseau domestique. L'appareil l'affiche dans son appli sous Réglages (p. ex. 192.168.1.57 ou display-augen.local).",
+    "Devices": "Appareils",
+    "Name": "Nom",
+    "Address": "Adresse",
+    "addressTooltip": "Adresse IP ou nom d'hôte de l'appareil, port facultatif",
+    "invalidAddress": "Seuls les lettres, chiffres, points, tirets et un :port facultatif sont autorisés",
+    "Polling interval": "Intervalle d'interrogation (s)",
+    "intervalHelp": "De 5 à 3600 secondes. Les commandes s'appliquent immédiatement, indépendamment de cet intervalle."
+}

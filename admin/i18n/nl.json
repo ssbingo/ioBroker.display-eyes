@@ -1,0 +1,10 @@
+{
+    "intro": "Voer het adres in van elke figuur met Display-Augen-ogen in je thuisnetwerk. Het apparaat toont het in zijn app onder Instellingen (bijv. 192.168.1.57 of display-augen.local).",
+    "Devices": "Apparaten",
+    "Name": "Naam",
+    "Address": "Adres",
+    "addressTooltip": "IP-adres of hostnaam van het apparaat, optioneel met poort",
+    "invalidAddress": "Alleen letters, cijfers, punten, koppeltekens en een optionele :poort zijn toegestaan",
+    "Polling interval": "Pollinginterval (s)",
+    "intervalHelp": "5 tot 3600 seconden. Opdrachten werken direct, los van dit interval."
+}

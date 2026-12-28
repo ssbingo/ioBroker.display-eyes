@@ -1,0 +1,10 @@
+{
+    "intro": "Inserisci l'indirizzo di ogni figura con occhi Display-Augen nella tua rete domestica. Il dispositivo lo mostra nella sua app in Impostazioni (ad es. 192.168.1.57 o display-augen.local).",
+    "Devices": "Dispositivi",
+    "Name": "Nome",
+    "Address": "Indirizzo",
+    "addressTooltip": "Indirizzo IP o nome host del dispositivo, facoltativamente con porta",
+    "invalidAddress": "Sono ammessi solo lettere, cifre, punti, trattini e una :porta facoltativa",
+    "Polling interval": "Intervallo di interrogazione (s)",
+    "intervalHelp": "Da 5 a 3600 secondi. I comandi hanno effetto immediato, indipendentemente da questo intervallo."
+}

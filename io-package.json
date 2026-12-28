@@ -1,0 +1,115 @@
+{
+    "common": {
+        "name": "display-eyes",
+        "version": "0.0.1",
+        "news": {
+            "0.0.1": {
+                "en": "initial release",
+                "de": "Erstveröffentlichung",
+                "ru": "Начальная версия",
+                "pt": "lançamento inicial",
+                "nl": "Eerste uitgave",
+                "fr": "Première version",
+                "it": "Versione iniziale",
+                "es": "Versión inicial",
+                "pl": "Pierwsze wydanie",
+                "uk": "Початкова версія",
+                "zh-cn": "首次出版"
+            }
+        },
+        "titleLang": {
+            "en": "Display Eyes",
+            "de": "Display-Augen",
+            "ru": "Глаза-дисплеи",
+            "pt": "Olhos de ecrã",
+            "nl": "Displayogen",
+            "fr": "Yeux à écran",
+            "it": "Occhi a display",
+            "es": "Ojos de pantalla",
+            "pl": "Oczy z wyświetlaczy",
+            "uk": "Очі-дисплеї",
+            "zh-cn": "显示屏眼睛"
+        },
+        "desc": {
+            "en": "Controls Display-Augen animated eyes (ESP32 with two round displays) built into decorative figures",
+            "de": "Steuert die animierten Display-Augen (ESP32 mit zwei runden Displays) in Dekofiguren",
+            "ru": "Управляет анимированными глазами Display-Augen (ESP32 с двумя круглыми дисплеями) в декоративных фигурках",
+            "pt": "Controla os olhos animados Display-Augen (ESP32 com dois ecrãs redondos) em figuras decorativas",
+            "nl": "Bestuurt de geanimeerde Display-Augen-ogen (ESP32 met twee ronde displays) in decoratieve figuren",
+            "fr": "Pilote les yeux animés Display-Augen (ESP32 avec deux écrans ronds) intégrés à des figurines décoratives",
+            "it": "Controlla gli occhi animati Display-Augen (ESP32 con due display rotondi) inseriti in figure decorative",
+            "es": "Controla los ojos animados Display-Augen (ESP32 con dos pantallas redondas) integrados en figuras decorativas",
+            "pl": "Steruje animowanymi oczami Display-Augen (ESP32 z dwoma okrągłymi wyświetlaczami) w figurkach dekoracyjnych",
+            "uk": "Керує анімованими очима Display-Augen (ESP32 із двома круглими дисплеями) у декоративних фігурках",
+            "zh-cn": "控制装在装饰人偶中的 Display-Augen 动画眼睛（带两块圆形显示屏的 ESP32）"
+        },
+        "authors": [
+            "ssbingo <silvio.sternitzke@googlemail.com>"
+        ],
+        "keywords": [
+            "eyes",
+            "display",
+            "esp32",
+            "figure",
+            "decoration",
+            "animation"
+        ],
+        "licenseInformation": {
+            "type": "free",
+            "license": "MIT"
+        },
+        "platform": "Javascript/Node.js",
+        "icon": "display-eyes.png",
+        "enabled": true,
+        "extIcon": "https://raw.githubusercontent.com/ssbingo/ioBroker.display-eyes/main/admin/display-eyes.png",
+        "readme": "https://github.com/ssbingo/ioBroker.display-eyes/blob/main/README.md",
+        "loglevel": "info",
+        "tier": 3,
+        "mode": "daemon",
+        "type": "lighting",
+        "compact": true,
+        "connectionType": "local",
+        "dataSource": "poll",
+        "adminUI": {
+            "config": "json"
+        },
+        "dependencies": [
+            {
+                "js-controller": ">=6.0.11"
+            }
+        ],
+        "globalDependencies": [
+            {
+                "admin": ">=7.6.20"
+            }
+        ]
+    },
+    "native": {
+        "devices": [],
+        "interval": 10
+    },
+    "objects": [],
+    "instanceObjects": [
+        {
+            "_id": "info",
+            "type": "channel",
+            "common": {
+                "name": "Information"
+            },
+            "native": {}
+        },
+        {
+            "_id": "info.connection",
+            "type": "state",
+            "common": {
+                "role": "indicator.connected",
+                "name": "Device or service connected",
+                "type": "boolean",
+                "read": true,
+                "write": false,
+                "def": false
+            },
+            "native": {}
+        }
+    ]
+}

@@ -1,5 +1,5 @@
 {
-    "intro": "Wpisz adres każdej figurki z oczami Display-Augen w sieci domowej. Urządzenie pokazuje go w swojej aplikacji w Ustawieniach (np. 192.168.1.57 lub display-augen.local).",
+    "intro": "Wpisz adres każdej figurki z oczami Display-Augen w sieci domowej. Urządzenie pokazuje go w swojej aplikacji w Ustawieniach (np. 192.168.1.57 lub rudolf.local).",
     "Devices": "Urządzenia",
     "Name": "Nazwa",
     "Address": "Adres",

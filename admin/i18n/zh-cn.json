@@ -1,5 +1,5 @@
 {
-    "intro": "输入家庭网络中每个装有 Display-Augen 眼睛的人偶的地址。设备会在其应用的“设置”中显示该地址（例如 192.168.1.57 或 display-augen.local）。",
+    "intro": "输入家庭网络中每个装有 Display-Augen 眼睛的人偶的地址。设备会在其应用的“设置”中显示该地址（例如 192.168.1.57 或 rudolf.local）。",
     "Devices": "设备",
     "Name": "名称",
     "Address": "地址",

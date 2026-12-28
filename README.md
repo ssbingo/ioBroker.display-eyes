@@ -68,7 +68,7 @@ the MQTT topics described in the [firmware documentation](https://github.com/ssb
 -->
 
 ### **WORK IN PROGRESS**
-* (ssbingo) initial release
+* (ssbingo) Initial release: control Display-Augen figures (eyes, nose, animation, figure profile, gestures, schedule, sensors, sound on motion, firmware update) over their local HTTP API
 
 ## License
 MIT License

@@ -1,20 +1,20 @@
 {
     "common": {
         "name": "display-eyes",
-        "version": "0.0.1",
+        "version": "0.1.0",
         "news": {
-            "0.0.1": {
-                "en": "initial release",
-                "de": "Erstveröffentlichung",
-                "ru": "Начальная версия",
-                "pt": "lançamento inicial",
-                "nl": "Eerste uitgave",
-                "fr": "Première version",
-                "it": "Versione iniziale",
-                "es": "Versión inicial",
-                "pl": "Pierwsze wydanie",
-                "uk": "Початкова версія",
-                "zh-cn": "首次出版"
+            "0.1.0": {
+                "en": "Initial release: control Display-Augen figures (eyes, nose, animation, figure profile, gestures, schedule, sensors, sound on motion, firmware update) over their local HTTP API",
+                "de": "Erste Version: steuert Display-Augen-Figuren (Augen, Nase, Animation, Figurenprofil, Gesten, Zeitplan, Sensoren, Ton bei Bewegung, Firmware-Update) über ihre lokale HTTP-API",
+                "ru": "Первая версия: управление фигурками Display-Augen (глаза, нос, анимация, профиль фигурки, жесты, расписание, датчики, звук при движении, обновление прошивки) через их локальный HTTP-API",
+                "pt": "Versão inicial: controla figuras Display-Augen (olhos, nariz, animação, perfil da figura, gestos, horário, sensores, som ao detetar movimento, atualização do firmware) através da sua API HTTP local",
+                "nl": "Eerste versie: bestuurt Display-Augen-figuren (ogen, neus, animatie, figuurprofiel, gebaren, schema, sensoren, geluid bij beweging, firmware-update) via hun lokale HTTP-API",
+                "fr": "Version initiale : pilote les figurines Display-Augen (yeux, nez, animation, profil de la figurine, gestes, programmation, capteurs, son au passage, mise à jour du firmware) via leur API HTTP locale",
+                "it": "Versione iniziale: controlla le figure Display-Augen (occhi, naso, animazione, profilo della figura, gesti, programmazione, sensori, suono al movimento, aggiornamento del firmware) tramite la loro API HTTP locale",
+                "es": "Versión inicial: controla figuras Display-Augen (ojos, nariz, animación, perfil de la figura, gestos, horario, sensores, sonido al detectar movimiento, actualización del firmware) a través de su API HTTP local",
+                "pl": "Pierwsza wersja: sterowanie figurkami Display-Augen (oczy, nos, animacja, profil figurki, gesty, harmonogram, czujniki, dźwięk przy ruchu, aktualizacja oprogramowania) przez ich lokalne API HTTP",
+                "uk": "Перша версія: керування фігурками Display-Augen (очі, ніс, анімація, профіль фігурки, жести, розклад, датчики, звук під час руху, оновлення прошивки) через їхній локальний HTTP API",
+                "zh-cn": "首个版本：通过本地 HTTP API 控制 Display-Augen 人偶（眼睛、鼻子、动画、人偶配置、手势、时间表、传感器、移动时播放声音、固件更新）"
             }
         },
         "titleLang": {

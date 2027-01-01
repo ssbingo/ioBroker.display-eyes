@@ -74,7 +74,18 @@ tests.integration(path.join(__dirname, '..'), {
             it('creates the objects, reads the status and sends commands', async function () {
                 this.timeout(60000);
                 await harness.changeAdapterConfig('display-eyes', {
-                    native: { devices: [{ name: 'Test', ip: `127.0.0.1:${port}` }], interval: 5 },
+                    native: {
+                        devices: [
+                            {
+                                name: 'Test',
+                                ip: `127.0.0.1:${port}`,
+                                lowBat: true,
+                                lowBatVoltage: 3.5,
+                                sayit: 'sayit.0',
+                            },
+                        ],
+                        interval: 5,
+                    },
                 });
                 await harness.startAdapterAndWait();
                 await wait(3000);
@@ -97,11 +108,46 @@ tests.integration(path.join(__dirname, '..'), {
                     dev.posts.find(p => p.path === '/yeux'),
                     { path: '/yeux', body: { brightness: 255 } },
                 );
-                assert.ok(dev.posts.some(p => p.path === '/nicken'), 'nod command sent');
+                assert.ok(
+                    dev.posts.some(p => p.path === '/nicken'),
+                    'nod command sent',
+                );
                 const b = await get('eyes.brightness');
                 assert.equal(b.val, 255);
                 assert.equal(b.ack, true);
                 assert.equal((await get('actions.nod')).ack, true);
+            });
+
+            it('reports a low battery over the selected instance', async function () {
+                this.timeout(60000);
+                // stands in for an installed sayit adapter: only its state tts.text is needed
+                await harness.objects.setObjectAsync('sayit.0.tts.text', {
+                    type: 'state',
+                    common: { name: 'text', type: 'string', role: 'text', read: true, write: true },
+                    native: {},
+                });
+                dev.etat.sensoren.akku = true;
+                dev.etat.batterie = 3300;
+                await wait(16000); // two polls below the threshold
+                const low = await harness.states.getStateAsync('display-eyes.0.a1b2c3.sensors.battery_low');
+                assert.equal(low && low.val, true);
+                assert.equal(low.ack, true);
+                const said = await harness.states.getStateAsync('sayit.0.tts.text');
+                assert.ok(said && /battery is low \(3\.30 V\)/.test(String(said.val)), `spoken: ${said && said.val}`);
+                assert.equal(said.ack, false);
+                const obj = await harness.objects.getObjectAsync('display-eyes.0.a1b2c3.sensors.battery_low');
+                assert.equal(obj.common.role, 'indicator.maintenance.lowbat');
+            });
+
+            it('answers the test button of the settings', async function () {
+                this.timeout(30000);
+                await harness.enableSendTo();
+                const ask = message =>
+                    new Promise(resolve => harness.sendTo('display-eyes.0', 'testNotify', message, resolve));
+                assert.deepEqual(await ask({ name: 'Test', telegram: 'undefined' }), { error: 'noService' });
+                assert.deepEqual(await ask({ name: 'Olaf', sayit: 'sayit.0' }), { result: 'testSent' });
+                const said = await harness.states.getStateAsync('sayit.0.tts.text');
+                assert.match(String(said && said.val), /^Olaf: test message/);
             });
         });
     },

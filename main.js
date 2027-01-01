@@ -7,6 +7,7 @@
 
 const utils = require('@iobroker/adapter-core');
 const { CHANNELS, STATES, BY_ID } = require('./lib/definitions');
+const notify = require('./lib/notify');
 
 const HTTP_TIMEOUT_MS = 5000;
 const MIN_INTERVAL_S = 5;
@@ -26,8 +27,10 @@ class DisplayEyes extends utils.Adapter {
         this.devices = [];
         this.intervalS = 10;
         this.stopping = false;
+        this.lang = 'en';
         this.on('ready', this.onReady.bind(this));
         this.on('stateChange', this.onStateChange.bind(this));
+        this.on('message', this.onMessage.bind(this));
         this.on('unload', this.onUnload.bind(this));
     }
 
@@ -39,6 +42,13 @@ class DisplayEyes extends utils.Adapter {
 
         const interval = Math.round(Number(this.config.interval));
         this.intervalS = Number.isFinite(interval) ? Math.min(MAX_INTERVAL_S, Math.max(MIN_INTERVAL_S, interval)) : 10;
+
+        try {
+            const sys = await this.getForeignObjectAsync('system.config');
+            this.lang = (sys && sys.common && sys.common.language) || 'en';
+        } catch {
+            this.lang = 'en';
+        }
 
         const seen = new Set();
         for (const row of Array.isArray(this.config.devices) ? this.config.devices : []) {
@@ -65,7 +75,12 @@ class DisplayEyes extends utils.Adapter {
                 values: new Map(),
                 title: '',
                 timer: undefined,
+                cfg: row,
+                bat: null,
             });
+            if (row.lowBat && !notify.selectedServices(row).length) {
+                this.log.warn(`Low battery notification of "${row.name || ip}" is on, but no instance is selected`);
+            }
         }
 
         await this.removeUnconfiguredDevices();
@@ -148,6 +163,7 @@ class DisplayEyes extends utils.Adapter {
         try {
             const etat = await this.request(dev, '/etat');
             await this.applyEtat(dev, etat);
+            await this.checkBattery(dev, etat);
             if (!dev.online) {
                 this.log.info(`Connected to ${dev.name} (${dev.ip})`);
             }
@@ -259,6 +275,71 @@ class DisplayEyes extends utils.Adapter {
                 await this.setStateChangedAsync(sid, val, true);
             }
         }
+    }
+
+    /**
+     * Low battery detection and notification, once per poll.
+     *
+     * @param {DisplayEyes["devices"][number]} dev - device
+     * @param {Record<string, unknown>} e - status document of the device
+     */
+    async checkBattery(dev, e) {
+        const def = BY_ID.get('sensors.battery_voltage');
+        const voltage = def.available(e) ? def.get(e) : undefined;
+        if (typeof voltage !== 'number') {
+            return; // no battery measurement on this board or measurement switched off
+        }
+        const sid = `${dev.id}.sensors.battery_low`;
+        if (!dev.bat) {
+            // after a restart: a warning that was already sent is not sent again
+            const st = await this.getStateAsync(sid);
+            dev.bat = { low: !!(st && st.val), below: 0 };
+        }
+        const threshold = notify.lowVoltage(dev.cfg);
+        const next = notify.nextBatteryState(dev.bat, voltage, threshold);
+        dev.bat = { low: next.low, below: next.below };
+        await this.setStateChangedAsync(sid, next.low, true);
+        if (!next.changed) {
+            return;
+        }
+        if (!next.low) {
+            this.log.info(`${dev.name}: battery OK again (${voltage} V)`);
+            return;
+        }
+        this.log.warn(`${dev.name}: battery low (${voltage} V, threshold ${threshold} V)`);
+        if (!dev.cfg.lowBat) {
+            return;
+        }
+        const msg = notify.buildMessage('low', this.lang, dev.title || dev.name, voltage, dev.cfg.lowBatText);
+        const { sent } = await notify.notify(this, dev.cfg, msg);
+        if (sent.length) {
+            this.log.info(`${dev.name}: low battery reported over ${sent.join(', ')}`);
+        }
+    }
+
+    /**
+     * Messages from the admin UI: test of the low battery notification of one device row.
+     *
+     * @param {ioBroker.Message} obj - message
+     */
+    async onMessage(obj) {
+        if (!obj || obj.command !== 'testNotify' || !obj.callback) {
+            return;
+        }
+        const row = {};
+        for (const [k, v] of Object.entries(obj.message && typeof obj.message === 'object' ? obj.message : {})) {
+            // fields that are not set arrive from the admin pattern as "undefined"
+            row[k] = typeof v === 'string' && v !== 'undefined' && v !== 'null' ? v : '';
+        }
+        let answer;
+        if (!notify.selectedServices(row).length) {
+            answer = { error: 'noService' };
+        } else {
+            const name = row.name || row.ip || 'Display-Augen';
+            const { failed } = await notify.notify(this, row, notify.buildMessage('test', this.lang, name, undefined));
+            answer = failed.length ? { error: `${failed.join(', ')}` } : { result: 'testSent' };
+        }
+        this.sendTo(obj.from, obj.command, answer, obj.callback);
     }
 
     /**

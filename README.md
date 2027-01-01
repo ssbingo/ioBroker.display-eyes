@@ -34,8 +34,31 @@ The adapter runs on Linux, Windows and macOS.
 
 | Setting | Description |
 |---|---|
-| Devices | One row per figure: a name and the address (IP address or host name, optionally with `:port`). The app of the device shows its address under *Settings*. |
+| Devices | One section per figure: a name and the address (IP address or host name, optionally with `:port`). The app of the device shows its address under *Settings*. |
 | Polling interval | How often the status is read, 5–3600 s (default 10 s). Commands are sent immediately. |
+
+### Low battery notification
+
+Figures that run on a battery pack can report a low battery over adapters you already use. The choice is made
+separately for every device, in its section of the settings:
+
+| Setting | Description |
+|---|---|
+| Report low battery | Switches the notification on for this device. Battery measurement must be on in the figure's app. |
+| Low below (V) | Threshold of the battery voltage, 3.0–4.2 V (default 3.5 V, suits a single LiPo cell). |
+| Telegram instance | Sends a message with [telegram](https://github.com/iobroker-community-adapters/ioBroker.telegram); optionally only to some users (names separated by commas). |
+| Sayit instance | Speaks the message with [sayit](https://github.com/ioBroker/ioBroker.sayit) (state `sayit.N.tts.text`). |
+| Pushover instance | Sends the message with pushover (message and title). |
+| Email instance | Sends an email with [email](https://github.com/iobroker-community-adapters/ioBroker.email); optional recipient, otherwise the one of the instance. |
+| WhatsApp instance | Sends the message with [whatsapp-cmb](https://github.com/ioBroker/ioBroker.whatsapp-cmb); optional phone number. |
+| Signal instance | Sends the message with signal-cmb. |
+| Own message text | Optional text with the placeholders `{name}` and `{voltage}`. Empty = standard text in the system language. |
+| Send test message | Sends a test message over the instances selected in this section (before saving, too). |
+
+Every selected instance gets the message once when the battery becomes low: after two readings below the
+threshold in a row. The warning is cleared when the voltage is 0.15 V above the threshold again (e.g. after
+charging), and only then can a new message be sent. A restart of the adapter does not send the message again.
+The state `sensors.battery_low` shows the low battery in ioBroker as well, also without any notification.
 
 ## Objects
 
@@ -51,7 +74,7 @@ States that a board does not support (motion sensor, battery, sound) are only cr
 | `figure` | `eye_position` (side, front), `lid_color`, `eyebrows` |
 | `actions` | buttons `blink`, `wink`, `roll`, `nod` |
 | `schedule` | `enabled` |
-| `sensors` | `motion_sensor_enabled`, `battery_measurement_enabled`, `battery_voltage` |
+| `sensors` | `motion_sensor_enabled`, `battery_measurement_enabled`, `battery_voltage`, `battery_low` (set by the adapter, see *Low battery notification*) |
 | `sound` | `enabled`, `gesture`, `mode`, `volume` (0–30), `pause` (s), `track`, `tracks`, button `play` |
 | `firmware` | `latest_version`, `update_available`, buttons `check` and `install` |
 
@@ -66,6 +89,10 @@ the MQTT topics described in the [firmware documentation](https://github.com/ssb
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (ssbingo) Low battery notification over telegram, sayit, pushover, email, whatsapp-cmb or signal-cmb, selectable for every device; new state `sensors.battery_low`
+* (ssbingo) Settings: one section per device instead of a table
+
 ### 0.1.0 (2026-12-28)
 * (ssbingo) Initial release: control Display-Augen figures (eyes, nose, animation, figure profile, gestures, schedule, sensors, sound on motion, firmware update) over their local HTTP API
 

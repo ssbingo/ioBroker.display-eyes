@@ -1,20 +1,20 @@
 {
     "common": {
         "name": "display-eyes",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "news": {
-            "0.1.0": {
-                "en": "Initial release: control Display-Augen figures (eyes, nose, animation, figure profile, gestures, schedule, sensors, sound on motion, firmware update) over their local HTTP API",
-                "de": "Erste Version: steuert Display-Augen-Figuren (Augen, Nase, Animation, Figurenprofil, Gesten, Zeitplan, Sensoren, Ton bei Bewegung, Firmware-Update) über ihre lokale HTTP-API",
-                "ru": "Первая версия: управление фигурками Display-Augen (глаза, нос, анимация, профиль фигурки, жесты, расписание, датчики, звук при движении, обновление прошивки) через их локальный HTTP-API",
-                "pt": "Versão inicial: controla figuras Display-Augen (olhos, nariz, animação, perfil da figura, gestos, horário, sensores, som ao detetar movimento, atualização do firmware) através da sua API HTTP local",
-                "nl": "Eerste versie: bestuurt Display-Augen-figuren (ogen, neus, animatie, figuurprofiel, gebaren, schema, sensoren, geluid bij beweging, firmware-update) via hun lokale HTTP-API",
-                "fr": "Version initiale : pilote les figurines Display-Augen (yeux, nez, animation, profil de la figurine, gestes, programmation, capteurs, son au passage, mise à jour du firmware) via leur API HTTP locale",
-                "it": "Versione iniziale: controlla le figure Display-Augen (occhi, naso, animazione, profilo della figura, gesti, programmazione, sensori, suono al movimento, aggiornamento del firmware) tramite la loro API HTTP locale",
-                "es": "Versión inicial: controla figuras Display-Augen (ojos, nariz, animación, perfil de la figura, gestos, horario, sensores, sonido al detectar movimiento, actualización del firmware) a través de su API HTTP local",
-                "pl": "Pierwsza wersja: sterowanie figurkami Display-Augen (oczy, nos, animacja, profil figurki, gesty, harmonogram, czujniki, dźwięk przy ruchu, aktualizacja oprogramowania) przez ich lokalne API HTTP",
-                "uk": "Перша версія: керування фігурками Display-Augen (очі, ніс, анімація, профіль фігурки, жести, розклад, датчики, звук під час руху, оновлення прошивки) через їхній локальний HTTP API",
-                "zh-cn": "首个版本：通过本地 HTTP API 控制 Display-Augen 人偶（眼睛、鼻子、动画、人偶配置、手势、时间表、传感器、移动时播放声音、固件更新）"
+            "0.2.0": {
+                "en": "Low battery notification over telegram, sayit, pushover, email, whatsapp-cmb or signal-cmb, selectable for every device; settings with one section per device",
+                "de": "Meldung bei schwachem Akku über telegram, sayit, pushover, email, whatsapp-cmb oder signal-cmb, für jedes Gerät einzeln wählbar; Einstellungen mit einem Abschnitt pro Gerät",
+                "ru": "Уведомление о низком заряде аккумулятора через telegram, sayit, pushover, email, whatsapp-cmb или signal-cmb, настраивается для каждого устройства отдельно; в настройках отдельный раздел для каждого устройства",
+                "pt": "Notificação de bateria fraca através de telegram, sayit, pushover, email, whatsapp-cmb ou signal-cmb, selecionável para cada dispositivo; configurações com uma secção por dispositivo",
+                "nl": "Melding bij bijna lege accu via telegram, sayit, pushover, email, whatsapp-cmb of signal-cmb, per apparaat te kiezen; instellingen met één sectie per apparaat",
+                "fr": "Notification de batterie faible via telegram, sayit, pushover, email, whatsapp-cmb ou signal-cmb, à choisir pour chaque appareil ; paramètres avec une section par appareil",
+                "it": "Notifica di batteria scarica tramite telegram, sayit, pushover, email, whatsapp-cmb o signal-cmb, selezionabile per ogni dispositivo; impostazioni con una sezione per dispositivo",
+                "es": "Aviso de batería baja mediante telegram, sayit, pushover, email, whatsapp-cmb o signal-cmb, seleccionable para cada dispositivo; ajustes con una sección por dispositivo",
+                "pl": "Powiadomienie o niskim poziomie akumulatora przez telegram, sayit, pushover, email, whatsapp-cmb lub signal-cmb, do wyboru dla każdego urządzenia; ustawienia z osobną sekcją dla każdego urządzenia",
+                "uk": "Сповіщення про низький заряд акумулятора через telegram, sayit, pushover, email, whatsapp-cmb або signal-cmb, налаштовується для кожного пристрою окремо; у налаштуваннях окремий розділ для кожного пристрою",
+                "zh-cn": "通过 telegram、sayit、pushover、email、whatsapp-cmb 或 signal-cmb 发送电池电量低通知，可为每台设备单独选择；设置中每台设备一个部分"
             }
         },
         "titleLang": {

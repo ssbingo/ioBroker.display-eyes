@@ -89,9 +89,10 @@ the MQTT topics described in the [firmware documentation](https://github.com/ssb
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.2.0 (2027-01-01)
 * (ssbingo) Low battery notification over telegram, sayit, pushover, email, whatsapp-cmb or signal-cmb, selectable for every device; new state `sensors.battery_low`
 * (ssbingo) Settings: one section per device instead of a table
+* (ssbingo) Deploy with Node.js 24
 
 ### 0.1.0 (2026-12-28)
 * (ssbingo) Initial release: control Display-Augen figures (eyes, nose, animation, figure profile, gestures, schedule, sensors, sound on motion, firmware update) over their local HTTP API
